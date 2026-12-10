@@ -163,19 +163,25 @@ nav a:hover {
 
 /* Carousel navigation controls */
 
-.carousel-controls {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-}
-
 .carousel-controls button {
     background-color: transparent;
     color: #D4A853;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
     border: none;
     padding: 10px 15px;
-    font-size: 30px;
+    font-size: 40px;
     cursor: pointer;
+}
+
+#prev-button    {
+    left: 0;
+}
+
+#next-button    {
+    right: 0;
 }
 
 /* Featured game cards and active card styling */
@@ -664,6 +670,18 @@ footer p {
 
 /* Responsive layout for mobile devices */
 
+@media (max-width: 1024px)    {
+    .carousel-controls  {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .carousel-controls button   {
+        position: static;
+        transform: none;
+    }
+}
 @media (max-width: 600px) {
     header {
         flex-direction: column;
