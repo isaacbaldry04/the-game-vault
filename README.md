@@ -44,7 +44,7 @@ No additional installation or build process is required.
 - Game store links are provided through Steam.
 - Space Grotesk and Rajdhani fonts are provided through Google Fonts.
 
-The Game Vault is an independent, non-commercial educational project and is no affiliated with Steam or any of the featured game developers or publishers.
+The Game Vault is an independent, non-commercial educational project and is not affiliated with Steam or any of the featured game developers or publishers.
 
 ## Author
 **Isaac Baldry**
