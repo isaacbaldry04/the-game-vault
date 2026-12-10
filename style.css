@@ -432,6 +432,23 @@ nav a:hover {
     box-sizing: border-box;
 }
 
+.game-link  {
+    display: block;
+    width: fit-content;
+    margin: 25px auto 0;
+    background-color: #D4A853;
+    color: #111827;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.game-link:hover    {
+    background-color: #EABF62;
+}
+
 /* Custom modal scrollbar */
 
 #game-review-modal::-webkit-scrollbar {

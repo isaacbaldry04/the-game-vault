@@ -12,6 +12,7 @@ const modalGenre = document.querySelector(".modal-genre");
 const modalRating = document.querySelector(".modal-rating");
 const strengthsList = document.querySelector(".review-strengths ul");
 const weaknessesList = document.querySelector(".review-weaknesses ul");
+const gameLink = document.querySelector(".game-link");
 
 
 // Game library rendering
@@ -119,11 +120,13 @@ function openReview(event) {
     modalRating.innerHTML = `<span class="rating-star" aria-hidden="true">★</span>${selectedGame.rating}/10`;
     modalImage.src = selectedGame.modalImage;
     modalImage.alt = `${selectedGame.title} cover art`;
+    gameLink.href = selectedGame.storeUrl;
 
     // Reset the review description to its collapsed state
     reviewDescription.textContent = selectedGame.review;
     reviewDescription.classList.remove("expanded");
     readMoreButton.textContent = "Read More";
+
 
     // Populate the strengths list for the selected game
     strengthsList.innerHTML = "";
@@ -281,6 +284,7 @@ const games = [
         review: "Dragon's Dogma II captures the feeling of embarking on a genuine fantasy adventure really well. Its dynamic combat system, diverse vocations, and unique pawn mechanics make encounters feel exciting and unpredictable. Exploration often leads to memorable, unscripted experiences, giving each journey its own sense of identity. Although the limited enemy variety and underdeveloped narrative prevent the game from reaching its full potential, its immersive world and outstanding combat make it one of the most enjoyable fantasy RPGs available.",
         coverImage: "images/dragons_dogma_2.jpg",
         modalImage: "images/dragons_dogma_2_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/2054970/Dragons_Dogma_2/",
         strengths: [
             "Engaging combat",
             "Rewarding exploration",
@@ -302,6 +306,7 @@ const games = [
         review: "Enshrouded combines survival mechanics with rewarding exploration and RPG-style character progression. Its incredibly flexible building system allows for a great deal of creativity, while its handcrafted world encourages players to discover hidden locations and valuable equipment. Although combat and enemy variety can feel somewhat limited, the combination of building, crafting, and adventuring makes for an enjoyable experience, particularly when playing with friends.",
         coverImage: "images/enshrouded.jpg",
         modalImage: "images/enshrouded_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/1203620/Enshrouded/",
         strengths: [
             "Exceptional building system",
             "Rewarding exploration",
@@ -323,6 +328,7 @@ const games = [
         review: "Monster Hunter: World features an incredibly satisfying gameplay loop centered around hunting monsters, crafting equipment, and mastering different weapons. Each weapon offers a distinct playstyle, providing considerable depth to the combat system. The environments feel like living ecosystems rather than simply arenas for combat. Although the progression system can involve considerable grinding and the story is relatively unremarkable, the rewarding combat and sense of accomplishment make it an excellent action RPG.",
         coverImage: "images/monster_hunter_world.jpg",
         modalImage: "images/monster_hunter_world_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/582010/Monster_Hunter_World/",
         strengths: [
             "Deep and rewarding combat system",
             "Excellent monster design and variety",
@@ -344,6 +350,7 @@ const games = [
         review: "Kingdom Come: Deliverance provides an incredibly immersive medieval experience. Its attention to historical detail, believable world, and emphasis on character progression make it stand out among other open-world RPGs. Beginning as an inexperienced peasant makes learning new skills and becoming more capable very rewarding. Although some of its mechanics can feel cumbersome, they contribute to an experience unlike most other RPGs.",
         coverImage: "images/kingdom_come_deliverance.jpg",
         modalImage: "images/kingdom_come_deliverance_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/379430/Kingdom_Come_Deliverance/",
         strengths: [
             "Exceptional historical immersion",
             "Rewarding character progression",
@@ -365,6 +372,7 @@ const games = [
         review: "Kingdom Come: Deliverance II builds upon nearly everything that made the original so memorable. Its beautifully realized medieval world, engaging characters, and incredible attention to detail create an exceptional sense of immersion. The freedom to approach quests in different ways makes decisions feel meaningful, while refined gameplay mechanics make the experience more enjoyable. It is an outstanding example of what an open-world RPG can accomplish.",
         coverImage: "images/kingdom_come_deliverance_2.jpg",
         modalImage: "images/kingdom_come_deliverance_2_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/1771300/Kingdom_Come_Deliverance_II/",
         strengths: [
             "Incredible historical authenticity",
             "Excellent storytelling and characters",
@@ -386,6 +394,7 @@ const games = [
         review: "Skyrim offers an incredible sense of freedom within a rich and atmospheric fantasy world. Its numerous quests, diverse locations, and flexible character progression allow players to approach the game in countless ways. The soundtrack and environmental design make simply wandering through the world an enjoyable experience. Although its combat mechanics have not aged very well and some dungeons feel repetitive, Skyrim remains an exceptionally memorable open-world RPG.",
         coverImage: "images/skyrim.jpg",
         modalImage: "images/skyrim_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/489830/The_Elder_Scrolls_V_Skyrim_Special_Edition/",
         strengths: [
             "Immersive and atmospheric open world",
             "Freedom in character progression",
@@ -407,6 +416,7 @@ const games = [
         review: "God of War delivers a compelling narrative centered around the relationship between Kratos and Atreus. Its transition to Norse mythology provides a fascinating setting, while its cinematic presentation and satisfying combat make the journey memorable. The Leviathan Axe is pretty damn fun to use. Although enemy variety and exploration could be improved, the game's storytelling, performances, and attention to detail make it an excellent action-adventure experience.",
         coverImage: "images/god_of_war.jpg",
         modalImage: "images/god_of_war_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/1593500/God_of_War/",
         strengths: [
             "Excellent storytelling and character development",
             "Satisfying and impactful combat",
@@ -428,6 +438,7 @@ const games = [
         review: "Elden Ring offers an extraordinary sense of discovery that few open-world games manage to achieve. Its beautifully designed environments encourage exploration without constantly directing the player toward objectives. The variety of weapons, abilities, and character builds allows for countless approaches to combat. Despite some repeated encounters, the combination of challenging gameplay, memorable locations, and artistic direction makes it an exceptional RPG.",
         coverImage: "images/elden_ring.jpg",
         modalImage: "images/elden_ring_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/1245620/ELDEN_RING/",
         strengths: [
             "Exceptional open-world exploration",
             "Extensive build variety",
@@ -449,6 +460,7 @@ const games = [
         review: "Dark Souls excels in its interconnected world design, mysterious atmosphere, and rewarding combat. Discovering shortcuts between previously explored areas creates a remarkable sense of progression. Its challenging gameplay encourages patience and careful decision-making. While certain areas feel less polished than others and some mechanics show their age, Dark Souls remains a memorable and influential RPG.",
         coverImage: "images/dark_souls.jpg",
         modalImage: "images/dark_souls_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/570940/DARK_SOULS_REMASTERED/",
         strengths: [
             "Excellent interconnected world design",
             "Rewarding combat and progression",
@@ -470,6 +482,7 @@ const games = [
         review: "Dark Souls II introduces a number of interesting ideas and offers considerable freedom in character customization. Its variety of environments, weapons, and armor makes experimenting with different builds enjoyable. However, inconsistent enemy placement, less satisfying combat, and uneven boss quality detract from the overall experience. While it has its shortcomings compared to other entries in the series, it still offers a worthwhile adventure.",
         coverImage: "images/dark_souls_2.jpg",
         modalImage: "images/dark_souls_2_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/335300/DARK_SOULS_II_Scholar_of_the_First_Sin/",
         strengths: [
             "Extensive character customization",
             "Variety of equipment and environments",
@@ -491,6 +504,7 @@ const games = [
         review: "Outward introduces an interesting approach to the fantasy RPG genre through its emphasis on survival, preparation, and exploration. Unfortunately, its ambitious ideas are held back by clunky combat, tedious traversal, and a world that often feels empty. While the survival mechanics initially provide a refreshing challenge, they can eventually become more frustrating than rewarding. Cooperative gameplay makes the experience considerably more enjoyable, but the game's lack of polish and inconsistent execution prevent it from reaching its full potential.",
         coverImage: "images/outward.jpg",
         modalImage: "images/outward_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/794260/Outward_Definitive_Edition/",
         strengths: [
             "Unique approach to survival and role-playing",
             "Enjoyable cooperative gameplay",
@@ -512,6 +526,7 @@ const games = [
         review: "Deep Rock Galactic offers a refreshing cooperative experience built around exploration, resource gathering, and teamwork. Its four distinct character classes complement one another, encouraging players to work together throughout each mission. Procedurally generated caves help keep encounters unpredictable, while the game's humor gives it a charming personality. Although missions can become repetitive over time, it is very enjoyable with friends.",
         coverImage: "images/deep_rock_galactic.jpg",
         modalImage: "images/deep_rock_galactic_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/548430/Deep_Rock_Galactic/",
         strengths: [
             "Excellent cooperative gameplay",
             "Distinct and complementary classes",
@@ -533,6 +548,7 @@ const games = [
         review: "Warframe offers fluid movement, fast-paced combat, and an impressive amount of content for a free-to-play game. Its extensive customization provides plenty of opportunities to experiment with different weapons and abilities. However, the repetitive nature of its missions and heavy emphasis on grinding can make progression feel tedious. Despite its impressive mechanics and ambitious scope, I struggled to remain engaged long term.",
         coverImage: "images/warframe.jpg",
         modalImage: "images/warframe_popup.jpg",
+        storeUrl: "https://store.steampowered.com/app/230410/Warframe/",
         strengths: [
             "Fluid and satisfying movement",
             "Extensive customization",
