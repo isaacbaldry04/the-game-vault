@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!-- External fonts, favicon, and stylesheet -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/svg+xml" href="images/GameVault_favicon.svg">
+        <link rel="stylesheet" href="style.css">
+
+        <title>The Game Vault</title>
+    </head>
+
+    <body>
+        <!-- Website branding and navigation -->
+        <header>
+            <div class="header-branding">
+                <div class="brand-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="6" x2="10" y1="11" y2="11"/>
+                        <line x1="8" x2="8" y1="9" y2="13"/>
+                        <line x1="15" x2="15.01" y1="12" y2="12"/>
+                        <line x1="18" x2="18.01" y1="10" y2="10"/>
+                        <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/>
+                    </svg>
+                    <h1>The Game Vault</h1>
+                </div>
+
+                <p>Handpicked Games, Personal Reviews, Honest Recommendations</p>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#library">Library</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero section and library call to action -->
+            <section class="hero">
+                <h2>Find Your Next Adventure</h2>
+
+                <p>
+                    This is the Game Vault, a collection of games I've personally played and reviewed.
+                    Here you'll find my thoughts, ratings, and recommendations on games across a variety of genres.
+                </p>
+
+                <a href="#library">Explore the Library</a>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- Featured game carousel -->
+            <section class="featured-games">
+                <h2>What I'm Playing Right Now</h2>
+
+                <div class="featured-games-container">
+                    <div class="carousel-viewport">
+                        <div class="carousel-track">
+                            <!-- Original featured games used by the carousel -->
+                            <article class="featured-game">
+                                <button class="featured-games-button" data-game="dragons-dogma-2">
+                                    <img src="images/dragons_dogma_2.jpg" alt="Dragons Dogma II official cover art">
+                                </button>
+                            </article>
+
+                            <article class="featured-game">
+                                <button class="featured-games-button" data-game="enshrouded">
+                                    <img src="images/enshrouded.jpg" alt="Enshrouded official cover art">
+                                </button>
+                            </article>
+
+                            <article class="featured-game">
+                                <button class="featured-games-button" data-game="monster-hunter-world">
+                                    <img src="images/monster_hunter_world.jpg" alt="Monster Hunter: World official cover art">
+                                </button>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Carousel navigation controls -->
+                    <div class="carousel-controls">
+                        <button id="prev-button" aria-label="Previous featured game">❮</button>
+                        <button id="next-button" aria-label="Next featured game">❯</button>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- Searchable and filterable game library -->
+            <section id="library">
+                <h2>Game Library</h2>
+
+                <hr class="library-divider">
+
+                <!-- Search games by title -->
+                <div class="game-search">
+                    <input type="search" id="game-search-input"
+                           placeholder="Search games..."
+                           aria-label="Search games by title">
+                </div>
+
+                <!-- Genre filters used by JavaScript to filter the game library -->
+                <div class="genre-filters">
+                    <button data-genre="all" class="active">All Games</button>
+                    <button data-genre="adventure-rpg">Adventure RPG</button>
+                    <button data-genre="action-adventure">Action-Adventure</button>
+                    <button data-genre="action-rpg">Action RPG</button>
+                    <button data-genre="action-shooter">Action-Shooter</button>
+                    <button data-genre="survival-rpg">Survival RPG</button>
+                </div>
+
+                <!-- Game cards are dynamically generated by JavaScript -->
+                <div class="game-library-container"></div>
+            </section>
+
+            <hr class="section-divider">
+
+            <!-- About The Game Vault -->
+            <section id="about">
+                <h2>About The Game Vault</h2>
+
+                <p>
+                    I created this website because video games are something I dearly enjoy, and the process of finding games can be an overwhelming one. My goal is
+                    to simplify that process by providing a smaller, more curated collection of games to choose from, all with reviews from the same person.
+                </p>
+
+                <p>
+                    You can browse through games I've played, both ones I enjoyed and also others that I didn't as much. There will be a short review available for each
+                    game detailing why I gave it the rating that I did. Enjoy!
+                </p>
+            </section>
+
+            <!-- Reusable game review modal populated by JavaScript -->
+            <dialog id="game-review-modal" tabIndex="-1">
+                <div class="review-content">
+                    <button class="close-review" aria-label="Close review">&times;</button>
+
+                    <!-- Selected game's image, title, genre, and rating -->
+                    <img alt="">
+
+                    <h2 class="modal-review-title"></h2>
+                    <p class="modal-genre"></p>
+                    <p class="modal-rating"></p>
+
+                    <!-- Review description with expandable text -->
+                    <h3>My Review</h3>
+
+                    <hr class="game-review-divider">
+
+                    <p class="review-description"></p>
+
+                    <button class="read-more" type="button">Read More</button>
+
+                    <!-- Strengths and weaknesses of the selected game -->
+                    <div class="review-pros-cons">
+                        <div class="review-strengths">
+                            <div class="review-panel-heading">
+                                <svg class="strength-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="m16 9-5.5 5.5L8 12"/>
+                                </svg>
+                                <h3>Strengths</h3>
+                            </div>
+
+                            <ul></ul>
+                        </div>
+
+                        <div class="review-weaknesses">
+                            <div class="review-panel-heading">
+                                <svg class="weakness-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M8 12h8"/>
+                                </svg>
+                                <h3>Weaknesses</h3>
+                            </div>
+
+                            <ul></ul>
+                        </div>
+                    </div>
+                </div>
+            </dialog>
+        </main>
+
+        <!-- Copyright and review disclaimer -->
+        <footer>
+            <p>© 2026 The Game Vault. All rights reserved.</p>
+            <p>All reviews on this website reflect my own personal opinions.</p>
+        </footer>
+
+        <!-- Load JavaScript after the HTML elements have been parsed -->
+        <script src="script.js"></script>
+    </body>
+</html>

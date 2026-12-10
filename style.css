@@ -1,0 +1,675 @@
+
+/* Global styles and accessibility */
+
+body {
+    background-color: #111827;
+    color: #F9FAFB;
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 2px solid #D4A853;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Header layout */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    padding: 15px;
+    background-color: #1F2937;
+}
+
+/* Shared heading and section divider styles */
+
+h1, h2, h3 {
+    font-family: 'Rajdhani', sans-serif;
+}
+
+.section-divider {
+    width: 250px;
+    height: 2px;
+    border: none;
+    background-color: #D4A853;
+    margin: 50px auto;
+    border-radius: 2px;
+}
+
+/* Header branding and navigation */
+
+.header-branding h1 {
+    color: #D4A853;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    margin: 0;
+}
+
+.header-branding p {
+    color: #9CA3AF;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 0;
+    max-width: 650px;
+}
+
+.brand-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-title svg {
+    color: #D4A853;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #F9FAFB;
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #D4A853;
+}
+
+/* Hero section */
+
+.hero {
+    padding: 30px 20px 50px;
+    text-align: center;
+
+    /* Layered gradients create a subtle grid over the background */
+    background:
+        linear-gradient(rgba(212, 168, 83, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 168, 83, 0.06) 1px, transparent 1px),
+        radial-gradient(ellipse at top center, #414035, #263449 45%, #111827);
+
+    background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+.hero h2 {
+    font-size: 40px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.hero a {
+    display: inline-block;
+    background-color: #D4A853;
+    color: #111827;
+    padding: 16px 30px;
+    margin-top: 50px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.hero a:hover {
+    background-color: #EABF62;
+}
+
+/* Featured game carousel */
+
+.carousel-track {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+/* Disable transitions when resetting the infinite carousel */
+.carousel-track.resetting,
+.carousel-track.resetting .featured-game {
+    transition: none;
+}
+
+.carousel-viewport {
+    width: 100%;
+    max-width: 1200px;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+/* Carousel navigation controls */
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.carousel-controls button {
+    background-color: transparent;
+    color: #D4A853;
+    border: none;
+    padding: 10px 15px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Featured game cards and active card styling */
+
+.featured-game {
+    width: 400px;
+    padding: 25px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transform: scale(0.95);
+    opacity: 0.7;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.featured-game.active {
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+.featured-games {
+    padding: 20px 30px;
+    text-align: center;
+    font-size: 28px;
+}
+
+.featured-games-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.featured-games-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.featured-games-button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: 100%;
+    cursor: pointer;
+}
+
+.featured-games-button img {
+    transition: box-shadow 0.3s ease;
+}
+
+/* Highlight featured games during mouse and keyboard interaction */
+.featured-games-button:hover img,
+.featured-games-button:focus-visible img {
+    box-shadow: 0 0 15px rgba(212, 168, 83, 0.5);
+}
+
+/* Game library heading and divider */
+
+#library h2 {
+    text-align: left;
+    margin-left: 20px;
+    margin-bottom: 0;
+    font-size: 40px;
+}
+
+.library-divider {
+    width: 110px;
+    height: 2px;
+    border: none;
+    background-color: #D4A853;
+    margin: 15px 0 20px 20px;
+}
+
+/* Game search bar and empty search results */
+
+.game-search {
+    margin: 20px;
+}
+
+#game-search-input {
+    background-color: #1F2937;
+    color: #F9FAFB;
+    border: 1px solid #4B5563;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-family: inherit;
+    font-size: 16px;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+#game-search-input:focus {
+    outline: 1px solid #D4A853;
+    border-color: #D4A853;
+}
+
+.no-results {
+    color: #9CA3AF;
+    text-align: center;
+    font-size: 18px;
+    width: 100%;
+    padding: 30px 0;
+}
+
+/* Genre filter buttons */
+
+.genre-filters {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+.genre-filters button {
+    background-color: #111827;
+    color: #F9FAFB;
+    border: 1px solid #4B5563;
+    font-size: 15px;
+    padding: 10px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.genre-filters button:hover {
+    background-color: #D4A853;
+    color: #111827;
+}
+
+.genre-filters button.active {
+    background-color: #D4A853;
+    color: #111827;
+}
+
+/* Dynamically generated game library cards */
+
+.game-card {
+    background-color: #1F2937;
+    flex-shrink: 0;
+    width: 240px;
+    min-width: 140px;
+    border: 1px solid black;
+    border-radius: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.game-card-content {
+    display: flex;
+    padding: 15px;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.game-card-content h3,
+.game-card-content p {
+    margin: 0;
+}
+
+.game-card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.read-review {
+    background-color: #D4A853;
+    color: #111827;
+    font-family: inherit;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.read-review:hover {
+    background-color: #EABF62;
+}
+
+.game-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+}
+
+.rating-star {
+    color: #D4A853;
+    font-size: 18px;
+    margin-right: 4px;
+}
+
+/* Horizontally scrollable game library */
+
+.game-library-container {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 15px 30px;
+    justify-content: flex-start;
+    gap: 35px;
+    margin-top: 30px;
+}
+
+/* Custom game library scrollbar */
+
+.game-library-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.game-library-container::-webkit-scrollbar-track {
+    background: #263449;
+    border-radius: 10px;
+}
+
+.game-library-container::-webkit-scrollbar-thumb {
+    background: #D4A853;
+}
+
+.game-library-container::-webkit-scrollbar-thumb:hover {
+    background: #EABF62;
+}
+
+/* Game review modal */
+
+#game-review-modal {
+    background-color: #1F2937;
+    color: #F9FAFB;
+    border: 1px solid #374151;
+    border-radius: 15px;
+    padding: 30px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    max-width: 750px;
+    box-sizing: border-box;
+}
+
+/* Custom modal scrollbar */
+
+#game-review-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+#game-review-modal::-webkit-scrollbar-track {
+    background: #263449;
+    border-radius: 10px;
+}
+
+#game-review-modal::-webkit-scrollbar-thumb {
+    background: #D4A853;
+    border-radius: 10px;
+}
+
+#game-review-modal::-webkit-scrollbar-thumb:hover {
+    background: #EABF62;
+}
+
+/* Modal close button */
+
+.close-review {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 10px;
+    right: 10px;
+    background-color: #1F2937;
+    color: #F9FAFB;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+.close-review:hover {
+    background-color: #263449;
+}
+
+/* Modal content and typography */
+
+.review-content {
+    position: relative;
+}
+
+.review-content img {
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.review-content h2 {
+    font-size: 30px;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+.review-content h3 {
+    font-size: 28px;
+    margin-bottom: 0;
+}
+
+.review-content p {
+    margin: 5px;
+    color: #D1D5DB;
+}
+
+.game-review-divider {
+    border: none;
+    height: 2px;
+    background-color: #D4A853;
+    width: 100%;
+    margin: 10px 0 20px;
+}
+
+/* Limit the review to three lines until expanded */
+
+.review-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.review-description.expanded {
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+}
+
+.read-more {
+    background-color: transparent;
+    color: #D4A853;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    padding: 0;
+    transition: color 0.3s ease;
+}
+
+.read-more:hover {
+    color: #EABF62;
+    text-decoration: underline;
+}
+
+/* Strengths and weaknesses panels */
+
+.review-pros-cons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.strength-icon {
+    color: #4ADE80;
+}
+
+.weakness-icon {
+    color: #F87171;
+}
+
+.review-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.review-panel-heading svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.review-strengths, .review-weaknesses {
+    background-color: #263449;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #374151;
+}
+
+.review-pros-cons h3 {
+    color: #D4A853;
+    font-size: 26px;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.review-pros-cons ul {
+    padding-left: 20px;
+    margin: 0;
+    list-style-type: disc;
+}
+
+.review-pros-cons li {
+    color: #D1D5DB;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+/* About section */
+
+#about {
+    background-color: #1F2937;
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 900px;
+    margin: 60px auto;
+}
+
+#about h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+#about p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #D1D5DB;
+    text-align: left;
+}
+
+/* Website footer */
+
+footer {
+    background-color: #1F2937;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+    border-top: 1px solid #374151;
+}
+
+footer p {
+    font-size: 14px;
+    color: #9CA3AF;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+/* Responsive layout for mobile devices */
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .featured-game {
+        flex-shrink: 0;
+        width: 240px;
+    }
+
+    .game-card {
+        box-sizing: border-box;
+        width: 200px;
+        flex-shrink: 0;
+    }
+
+    /* Stack the strengths and weaknesses panels vertically */
+    .review-pros-cons {
+        grid-template-columns: 1fr;
+    }
+
+    #about {
+        padding: 25px;
+    }
+}
