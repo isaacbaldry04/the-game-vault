@@ -8,23 +8,23 @@ The website was developed as a final project for my website development course. 
 
 ## Features
 - **Featured Games Carousel:** An interactive, looping carousel showcasing games I am currently playing.
-- **Dynamic Game Library** Game cards are generated dynamically using JavaScript.
-- **Genre Filtering** Browse games by genre using interactive filter buttons.
-- **Search Functionality** Search for games by title while maintaining the selected genre filter.
-- **Interactive Game Reviews** View detailed reviews, ratings, strengths, and weaknesses in reusable modals.
-- **Steam Integration** Access each game's Steam store page directly from its review.
-- **Responsive Design** Layouts adapt to desktop, tablet, and mobile screen sizes.
-- **Keyboard Accessibility** Interactive elements support keyboard navigation and visible focus indicators.
+- **Dynamic Game Library:** Game cards are generated dynamically using JavaScript.
+- **Genre Filtering:** Browse games by genre using interactive filter buttons.
+- **Search Functionality:** Search for games by title while maintaining the selected genre filter.
+- **Interactive Game Reviews:** View detailed reviews, ratings, strengths, and weaknesses in reusable modals.
+- **Steam Integration:** Access each game's Steam store page directly from its review.
+- **Responsive Design:** Layouts adapt to desktop, tablet, and mobile screen sizes.
+- **Keyboard Accessibility:** Interactive elements support keyboard navigation and visible focus indicators.
 
 ## Technologies Used
-- **HTML** Semantic page structure and accessible elements.
-- **CSS** Custom styling, responsive layouts, Flexbox, transitions, and animations.
-- **JavaScript** Dynamic content generations, DOM manipulation, event handling, filtering, and carousel functionality.
+- **HTML:** Semantic page structure and accessible elements.
+- **CSS:** Custom styling, responsive layouts, Flexbox, transitions, and animations.
+- **JavaScript:** Dynamic content generations, DOM manipulation, event handling, filtering, and carousel functionality.
 
 ## Project Structure
 
 ```
-The Game Vault/
+the-game-vault/
 ├── index.html    # Website structure and content
 ├── style.css     # Styling and responsive layouts
 ├── script.js     # Interactive functionality and game data
