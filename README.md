@@ -6,6 +6,9 @@ The website was developed as a final project for my website development course. 
 ## Live Demo
 [Visit The Game Vault](https://isaacbaldry04.github.io/the-game-vault/)
 
+## Video Presentation
+[Watch The Game Vault Presentation](https://drive.google.com/file/d/1ikfRGGF1f8ZuC8OrwKor8K8TjRztpQB4/view?usp=sharing)
+
 ## Features
 - **Featured Games Carousel:** An interactive, looping carousel showcasing games I am currently playing.
 - **Dynamic Game Library:** Game cards are generated dynamically using JavaScript.
